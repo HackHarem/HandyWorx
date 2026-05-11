@@ -1,0 +1,22 @@
+{
+  "name": "handy-worx-app",
+  "version": "1.0.0",
+  "description": "Handy Worx - handyman service platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "postinstall": "npm run install:all",
+    "dev": "concurrently -n api,web -c yellow,blue \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "start": "npm run dev",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "mssql": "^12.5.2"
+  }
+}
